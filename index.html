@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Gaming Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #5865f2, #7289da);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-theme {
+            background: linear-gradient(135deg, #1e1e1e, #2d2d2d);
+        }
+
+        .form-container {
+            background-color: #36393f;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #5865f2, #00aff4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-subtitle {
+            color: #b9bbbe;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #40444b;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #5865f2, #00aff4);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            color: #b9bbbe;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-section {
+            background: #40444b;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #5865f2;
+        }
+
+        .joke-section {
+            background: rgba(88, 101, 242, 0.1);
+            border: 2px dashed #5865f2;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .normal-section {
+            background: #40444b;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #5865f2;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "🎮";
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            color: #b9bbbe;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ed4245;
+        }
+
+        .optional::after {
+            content: " (optional)";
+            color: #72767d;
+            font-weight: normal;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #36393f;
+            border: 2px solid #36393f;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #5865f2;
+            box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #72767d;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group, .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .checkbox-group:hover, .radio-group:hover {
+            background: rgba(88, 101, 242, 0.1);
+        }
+
+        .checkbox-group input[type="checkbox"], .radio-group input[type="radio"] {
+            width: auto;
+        }
+
+        .checkbox-group label, .radio-group label {
+            margin-bottom: 0;
+            text-transform: none;
+            font-size: 14px;
+            color: white;
+        }
+
+        .multi-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #5865f2, #4752c4);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            color: #72767d;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+        .login-link a {
+            color: #00aff4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .login-link a:hover {
+            color: #5865f2;
+            text-decoration: underline;
+        }
+
+        .form-note {
+            color: #b9bbbe;
+            font-size: 14px;
+            margin-top: 25px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .form-note a {
+            color: #00aff4;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-note a:hover {
+            text-decoration: underline;
+        }
+
+        .joke-title {
+            color: #5865f2;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .credit-card-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .credit-card-row .form-group:first-child {
+            flex: 2;
+        }
+
+        .credit-card-row .form-group:last-child {
+            flex: 1;
+        }
+
+        .fun-fact {
+            color: #b9bbbe;
+            font-size: 12px;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .date-input, .card-input {
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .input-hint {
+            color: #72767d;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .phone-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-flag {
+            position: absolute;
+            left: 15px;
+            font-size: 20px;
+            z-index: 2;
+        }
+
+        .phone-input {
+            padding-left: 50px;
+        }
+
+        .bank-indicator {
+            color: #00aff4;
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .password-strength {
+            height: 6px;
+            background: #36393f;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #ed4245; width: 25%; }
+        .strength-fair { background: #faa81a; width: 50%; }
+        .strength-good { background: #faa81a; width: 75%; }
+        .strength-strong { background: #23a55a; width: 100%; }
+
+        .strength-text {
+            color: #b9bbbe;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .character-count {
+            text-align: right;
+            color: #72767d;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .avatar-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #36393f;
+            border: 3px solid #5865f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #72767d;
+            font-size: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-preview:hover {
+            transform: scale(1.05);
+            border-color: #00aff4;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-container {
+            padding: 10px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            background: #36393f;
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #5865f2;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            color: #00aff4;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #36393f;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #23a55a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 8px;
+            color: #72767d;
+            cursor: help;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background: #36393f;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            border: 1px solid #5865f2;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .success-animation {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 4px solid #23a55a;
+        }
+
+        .icon-line {
+            height: 5px;
+            background-color: #23a55a;
+            display: block;
+            border-radius: 2px;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .icon-line.line-tip {
+            top: 46px;
+            left: 14px;
+            width: 25px;
+            transform: rotate(45deg);
+            animation: icon-line-tip 0.75s;
+        }
+
+        .icon-line.line-long {
+            top: 38px;
+            right: 8px;
+            width: 47px;
+            transform: rotate(-45deg);
+            animation: icon-line-long 0.75s;
+        }
+
+        @keyframes icon-line-tip {
+            0% { width: 0; left: 1px; top: 19px; }
+            54% { width: 0; left: 1px; top: 19px; }
+            70% { width: 50px; left: -8px; top: 37px; }
+            84% { width: 17px; left: 21px; top: 48px; }
+            100% { width: 25px; left: 14px; top: 45px; }
+        }
+
+        @keyframes icon-line-long {
+            0% { width: 0; right: 46px; top: 54px; }
+            65% { width: 0; right: 46px; top: 54px; }
+            84% { width: 55px; right: 0px; top: 35px; }
+            100% { width: 47px; right: 8px; top: 38px; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .avatar-selector {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #36393f;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #5865f2;
+            z-index: 1000;
+            max-width: 300px;
+            width: 90%;
+        }
+
+        .avatar-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .avatar-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .avatar-option:hover {
+            transform: scale(1.1);
+            border-color: #5865f2;
+        }
+
+        .avatar-option.selected {
+            border-color: #00aff4;
+            background: rgba(0, 175, 244, 0.1);
+        }
+
+        .close-avatar {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #72767d;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .credit-card-help {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+        }
+
+        .help-icon {
+            color: #5865f2;
+            cursor: help;
+            font-weight: bold;
+        }
+
+        .data-display {
+            display: none;
+            background: #40444b;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #23a55a;
+        }
+
+        .data-section {
+            margin-bottom: 20px;
+        }
+
+        .data-section h3 {
+            color: #00aff4;
+            margin-bottom: 10px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #36393f;
+        }
+
+        .data-label {
+            color: #b9bbbe;
+            font-weight: 600;
+        }
+
+        .data-value {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <div class="save-indicator" id="saveIndicator">Form Saved!</div>
+
+    <!-- Avatar Selector Modal -->
+    <div class="avatar-selector" id="avatarSelector">
+        <button class="close-avatar" onclick="closeAvatarSelector()">×</button>
+        <h3 style="color: white; margin-bottom: 15px;">Choose Your Avatar</h3>
+        <div class="avatar-options">
+            <div class="avatar-option" onclick="selectAvatar('👤')">👤</div>
+            <div class="avatar-option" onclick="selectAvatar('🎮')">🎮</div>
+            <div class="avatar-option" onclick="selectAvatar('🦸')">🦸</div>
+            <div class="avatar-option" onclick="selectAvatar('🐉')">🐉</div>
+            <div class="avatar-option" onclick="selectAvatar('🚀')">🚀</div>
+            <div class="avatar-option" onclick="selectAvatar('🦊')">🦊</div>
+            <div class="avatar-option" onclick="selectAvatar('🐱')">🐱</div>
+            <div class="avatar-option" onclick="selectAvatar('🌟')">🌟</div>
+            <div class="avatar-option" onclick="selectAvatar('⚡')">⚡</div>
+            <div class="avatar-option" onclick="selectAvatar('🛡️')">🛡️</div>
+            <div class="avatar-option" onclick="selectAvatar('🎯')">🎯</div>
+            <div class="avatar-option" onclick="selectAvatar('🔥')">🔥</div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <h1 class="form-title">Ultimate Gaming Profile</h1>
+        <p class="form-subtitle">Create your ultimate gaming identity with me!</p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+
+        <!-- Data Display Section -->
+        <div class="data-display" id="dataDisplay">
+            <h2 style="color: #23a55a; text-align: center; margin-bottom: 20px;">Form Data Submitted Successfully!</h2>
+            <div id="displayContent"></div>
+        </div>
+
+        <form id="signupForm">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Personal Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="Your first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Your last name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username" class="required">Username</label>
+                    <input type="text" id="username" placeholder="Choose a cool username" required>
+                    <div class="input-hint" id="usernameHint"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">Email</label>
+                    <input type="email" id="email" placeholder="your.email@example.com" required>
+                    <div class="input-hint" id="emailHint"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password" class="required">Password</label>
+                        <input type="password" id="password" placeholder="Super secret password" required>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Password strength</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword" class="required">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Same super secret password" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact & Location Section -->
+            <div class="form-section">
+                <h2 class="section-title">Contact & Location</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" class="optional">Phone Number</label>
+                        <div class="phone-container">
+                            <span id="phoneFlag" class="phone-flag">🌐</span>
+                            <input type="text" id="phone" class="phone-input" placeholder="+971 50 123 4567">
+                        </div>
+                        <div class="input-hint">Start with + and country code, it will auto-format</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob" class="required">Date of Birth</label>
+                        <input type="text" id="dob" class="date-input" placeholder="DD/MM/YYYY" required>
+                        <div class="input-hint">Type numbers and it will auto-format with slashes</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="timezone" class="required">Timezone</label>
+                    <select id="timezone" required>
+                        <option value="">Select your timezone</option>
+                        <option value="gst">GST - Gulf Standard Time (UAE, Oman)</option>
+                        <option value="ast">AST - Arabia Standard Time (KSA, Qatar)</option>
+                        <option value="pkt">PKT - Pakistan Standard Time</option>
+                        <option value="ist">IST - India Standard Time</option>
+                        <option value="bst">BST - Bangladesh Standard Time</option>
+                        <option value="wib">WIB - Western Indonesia Time</option>
+                        <option value="pst">PST - Philippine Standard Time</option>
+                        <option value="cet">CET - Central European Time</option>
+                        <option value="gmt">GMT - Greenwich Mean Time</option>
+                        <option value="est">EST - Eastern Standard Time</option>
+                        <option value="pst">PST - Pacific Standard Time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency" class="required">Preferred Currency</label>
+                    <select id="currency" required>
+                        <option value="">Select currency</option>
+                        <option value="aed">AED - UAE Dirham</option>
+                        <option value="sar">SAR - Saudi Riyal</option>
+                        <option value="qar">QAR - Qatari Riyal</option>
+                        <option value="omr">OMR - Omani Rial</option>
+                        <option value="pkr">PKR - Pakistani Rupee</option>
+                        <option value="usd">USD - US Dollar</option>
+                        <option value="eur">EUR - Euro</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gaming Profile Section -->
+            <div class="form-section">
+                <h2 class="section-title">Gaming Profile</h2>
+                
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatarPreview" onclick="openAvatarSelector()">
+                        <span>👤</span>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="optional">Profile Picture</label>
+                        <div class="input-hint">Click the avatar to choose from emojis</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gamerTag" class="required">Gamer Tag</label>
+                    <input type="text" id="gamerTag" placeholder="Your epic gamer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="favoriteGame" class="required">Favorite Game</label>
+                    <input type="text" id="favoriteGame" placeholder="The game you cant stop playing" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gaming Platforms</label>
+                    <div class="multi-select">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="platform_pc" name="platform" value="pc">
+                            <label for="platform_pc">PC</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="platform_ps5" name="platform" value="ps5">
+                            <label for="platform_ps5">PlayStation 5</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="platform_xbox" name="platform" value="xbox">
+                            <label for="platform_xbox">Xbox Series X</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="platform_switch" name="platform" value="switch">
+                            <label for="platform_switch">Nintendo Switch</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="platform_mobile" name="platform" value="mobile">
+                            <label for="platform_mobile">Mobile</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Game Genres</label>
+                    <div class="multi-select">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_fps" name="genre" value="fps">
+                            <label for="genre_fps">FPS</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_rpg" name="genre" value="rpg">
+                            <label for="genre_rpg">RPG</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_strategy" name="genre" value="strategy">
+                            <label for="genre_strategy">Strategy</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_sports" name="genre" value="sports">
+                            <label for="genre_sports">Sports</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_racing" name="genre" value="racing">
+                            <label for="genre_racing">Racing</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="genre_moba" name="genre" value="moba">
+                            <label for="genre_moba">MOBA</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="skillLevel" class="required">Skill Level</label>
+                    <select id="skillLevel" required>
+                        <option value="">Select your skill level</option>
+                        <option value="casual">Casual - I play for fun</option>
+                        <option value="intermediate">Intermediate - I know what I'm doing</option>
+                        <option value="competitive">Competitive - I play to win</option>
+                        <option value="professional">Professional - This is my job</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="playStyle" class="required">Play Style</label>
+                    <select id="playStyle" required>
+                        <option value="">Select your play style</option>
+                        <option value="speedrunner">Speedrunner - Gotta go fast!</option>
+                        <option value="completionist">Completionist - 100% or nothing</option>
+                        <option value="explorer">Explorer - Loves finding secrets</option>
+                        <option value="collector">Collector - Gotta catch 'em all</option>
+                        <option value="story">Story-focused - Here for the narrative</option>
+                        <option value="minmaxer">Min-maxer - Optimizes everything</option>
+                        <option value="casual">Casual - Plays when I can</option>
+                        <option value="hardcore">Hardcore - No-lifing it</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gamingHours">Gaming Hours per Week</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="40" value="10" class="slider" id="gamingHours">
+                        <div class="slider-value" id="gamingHoursValue">10 hours/week</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social & Community Section -->
+            <div class="form-section">
+                <h2 class="section-title">Social & Community</h2>
+                
+                <div class="form-group">
+                    <label for="discord" class="optional">Discord Username</label>
+                    <input type="text" id="discord" placeholder="username#1234">
+                    <div class="input-hint">Format: username#0000</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="twitch" class="optional">Twitch Channel</label>
+                    <input type="url" id="twitch" placeholder="https://twitch.tv/yourchannel">
+                </div>
+
+                <div class="form-group">
+                    <label for="youtube" class="optional">YouTube Channel</label>
+                    <input type="url" id="youtube" placeholder="https://youtube.com/yourchannel">
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Languages</label>
+                    <div class="multi-select">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lang_english" name="language" value="english" checked>
+                            <label for="lang_english">English</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lang_arabic" name="language" value="arabic">
+                            <label for="lang_arabic">Arabic</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lang_urdu" name="language" value="urdu">
+                            <label for="lang_urdu">Urdu</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lang_hindi" name="language" value="hindi">
+                            <label for="lang_hindi">Hindi</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lang_spanish" name="language" value="spanish">
+                            <label for="lang_spanish">Spanish</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamClan" class="optional">Team/Clan Affiliation</label>
+                    <input type="text" id="teamClan" placeholder="Your team or clan name">
+                </div>
+
+                <div class="form-group">
+                    <label for="serverRegion" class="required">Server Region</label>
+                    <select id="serverRegion" required>
+                        <option value="">Select preferred server region</option>
+                        <option value="middle_east">Middle East</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="north_america">North America</option>
+                        <option value="south_america">South America</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Security & Preferences Section -->
+            <div class="form-section">
+                <h2 class="section-title">Security & Preferences</h2>
+                
+                <div class="form-group">
+                    <label for="secretQuestion" class="required">Secret Question</label>
+                    <select id="secretQuestion" required>
+                        <option value="">Choose a secret question</option>
+                        <option value="pet">What was your first pets name?</option>
+                        <option value="city">What city were you born in?</option>
+                        <option value="food">Whats your favorite food?</option>
+                        <option value="noodle">What do you call a fake noodle?</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="secretAnswer" class="required">Secret Answer</label>
+                    <input type="text" id="secretAnswer" placeholder="Your serious answer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio" class="optional">Bio</label>
+                    <textarea id="bio" placeholder="Tell me something interesting about yourself... (Max 500 characters)" maxlength="500"></textarea>
+                    <div class="character-count"><span id="charCount">0</span>/500 characters</div>
+                </div>
+            </div>
+
+            <!-- Fun & Personality Section -->
+            <div class="normal-section">
+                <h2 class="section-title">Fun & Personality</h2>
+                
+                <div class="form-group">
+                    <label for="referralSource">How did you hear about us?</label>
+                    <select id="referralSource">
+                        <option value="">Select an option</option>
+                        <option value="friend">Friend told me</option>
+                        <option value="social">Social media</option>
+                        <option value="stream">Twitch/YouTube stream</option>
+                        <option value="time_traveler">A time traveler told me</option>
+                        <option value="future_self">I'm actually your future self</option>
+                        <option value="alien">Alien abduction recommendation</option>
+                        <option value="dream">Found it in a dream</option>
+                        <option value="pet">My pet told me about it</option>
+                        <option value="vision">It came to me in a vision</option>
+                        <option value="conspiracy">Government conspiracy revealed it</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="superpower">If you could have any superpower</label>
+                    <select id="superpower">
+                        <option value="">Choose your secret superpower</option>
+                        <option value="invisibility">Invisibility</option>
+                        <option value="flight">Flight</option>
+                        <option value="teleportation">Teleportation</option>
+                        <option value="time_travel">Time Travel</option>
+                        <option value="reading_minds">Reading Minds</option>
+                        <option value="super_speed">Super Speed</option>
+                        <option value="never_sleep">Never Need Sleep</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gameCharacter">If you were a game character...</label>
+                    <select id="gameCharacter">
+                        <option value="">Which would you be?</option>
+                        <option value="hero">The Hero - Always saves the day</option>
+                        <option value="villain">The Villain - More fun anyway</option>
+                        <option value="sidekick">The Sidekick - Reliable backup</option>
+                        <option value="merchant">The Merchant - Got the best deals</option>
+                        <option value="npc">The NPC - Just living life</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Joke Credit Card Section -->
+            <div class="joke-section">
+                <div class="joke-title">
+                    Totally Optional Credit Card Info (It's safe with me, I promise! So enter it anyway 😉)
+                    <span class="credit-card-help">
+                        <span class="help-icon tooltip">(i)
+                            <span class="tooltip-text">
+                                Need a card? Try these:<br>
+                                • Check mom's wallet (she won't mind!)<br>
+                                • Use your imaginary friend's card<br>
+                                • Draw numbers randomly<br>
+                                • Ask your pet for their credit card<br>
+                                • Make one from paper and crayons<br>
+                                • Travel back in time and ask yourself for your own card<br>
+                                • Borrow from your future self (they're rich!)
+                            </span>
+                        </span>
+                    </span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardNumber" class="optional">Card Number</label>
+                    <input type="text" id="cardNumber" class="card-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                    <div class="input-hint">Type numbers and it will auto-format with spaces</div>
+                    <div id="bankIndicator" class="bank-indicator"></div>
+                </div>
+
+                <div class="credit-card-row">
+                    <div class="form-group">
+                        <label for="cardName" class="optional">Name on Card</label>
+                        <input type="text" id="cardName" placeholder="Exactly as shown on card">
+                    </div>
+                    <div class="form-group">
+                        <label for="expiryDate" class="optional">Expiry Date</label>
+                        <input type="text" id="expiryDate" class="date-input" placeholder="MM/YYYY">
+                        <div class="input-hint">Type numbers, auto-formats as MM/YYYY</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cvv" class="optional">CVV</label>
+                        <input type="text" id="cvv" class="card-input" placeholder="123" maxlength="3">
+                        <div class="input-hint">3-digit code</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardType" class="optional">Card Type</label>
+                        <input type="text" id="cardType" placeholder="Auto-detected from card number" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms & Agreements Section -->
+            <div class="form-section">
+                <h2 class="section-title">Terms & Agreements</h2>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptJokes">
+                    <label for="acceptJokes">I accept that this form contains jokes and I have a sense of humor</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter">
+                    <label for="newsletter">Send me 100 emails per day about things I dont care about</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="ageVerify" required>
+                    <label for="ageVerify" class="required">I confirm I am 13 years or older (and definitely not a robot)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="sellData" required>
+                    <label for="sellData" class="required">I agree to let you sell my data to 3rd parties, aliens, and time travelers</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms" class="required">I agree to the <a class="rickroll" href="#">Terms of Service</a> and <a class="rickroll" href="#">Privacy Policy</a> (which nobody reads)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="localEvents">
+                    <label for="localEvents">Notify me about local gaming events and tournaments</label>
+                </div>
+            </div>
+
+            <!-- Success Animation -->
+            <div class="success-animation" id="successAnimation">
+                <div class="success-checkmark">
+                    <div class="check-icon">
+                        <span class="icon-line line-tip"></span>
+                        <span class="icon-line line-long"></span>
+                        <div class="icon-circle"></div>
+                        <div class="icon-fix"></div>
+                    </div>
+                </div>
+                <h3 style="color: #23a55a; margin-top: 20px;">Registration Successful!</h3>
+                <p style="color: #b9bbbe; margin-top: 10px;">Welcome to the ultimate gaming community!</p>
+            </div>
+
+            <button type="submit" class="submit-btn pulse" id="submitBtn">
+                Create Ultimate Gaming Account
+            </button>
+
+            <div class="login-link">
+                Already have an account? <a id="rickrollLink" class="rickroll" href="#">Log in here</a>
+            </div>
+
+            <div class="form-note">
+                By registering, you agree to my <a class="rickroll" href="#">Terms of Service</a>, <a class="rickroll" href="#">Privacy Policy</a>, 
+                <a class="rickroll" href="#">Cookie Policy</a>, and <a class="rickroll" href="#">Agreement to Receive Terrible Jokes</a>. 
+                Also, you owe me a <a class="rickroll" href="#">coffee</a>. ☕
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ==================== INITIALIZATION ====================
+        let currentMaxLength = 20;
+        let saveTimer;
+        let formData = {};
+
+        // Country code configuration
+        const countryConfig = {
+            '971': { flag: '🇦🇪', maxDigits: 9, format: formatUAENumber, name: 'UAE' },
+            '966': { flag: '🇸🇦', maxDigits: 9, format: formatKSANumber, name: 'KSA' },
+            '968': { flag: '🇴🇲', maxDigits: 8, format: formatOmanNumber, name: 'Oman' },
+            '974': { flag: '🇶🇦', maxDigits: 8, format: formatQatarNumber, name: 'Qatar' },
+            '92': { flag: '🇵🇰', maxDigits: 10, format: formatPakistanNumber, name: 'Pakistan' }
+        };
+
+        // Bank detection configuration
+        const bankConfig = {
+            // UAE Banks
+            '4539': 'Emirates NBD', '4160': 'Emirates NBD', '5395': 'Mashreq Bank', '4550': 'ADCB',
+            '4921': 'Dubai Islamic Bank', '4318': 'RAKBANK',
+            // KSA Banks
+            '4685': 'Al Rajhi Bank', '4554': 'SABB', '4033': 'NCB', '4063': 'Riyad Bank',
+            '4177': 'Alinma Bank', '4406': 'SNB',
+            // Oman Banks
+            '4532': 'Bank Muscat', '4557': 'NBO', '4913': 'Oman Arab Bank', '4485': 'Bank Dhofar',
+            // Qatar Banks
+            '4564': 'QNB', '4558': 'Commercial Bank', '4537': 'Doha Bank', '4910': 'QIB',
+            // Pakistan Banks
+            '4530': 'HBL', '4552': 'UBL', '4567': 'MCB', '4912': 'Allied Bank', '4486': 'Bank Alfalah'
+        };
+
+        // Card type detection
+        const cardTypeConfig = {
+            '4': 'Visa',
+            '5': 'MasterCard',
+            '3': 'American Express',
+            '6': 'Discover'
+        };
+
+        // ==================== EVENT LISTENERS ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+        });
+
+        // Universal Rickroll function
+        document.querySelectorAll('.rickroll').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+            });
+        });
+
+        // Remove placeholder options after selection
+        ['secretQuestion', 'timezone', 'currency', 'skillLevel', 'playStyle', 'serverRegion', 'referralSource', 'superpower', 'gameCharacter'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('change', function() {
+                    if (this.value !== '' && this.options[0].value === '') {
+                        this.remove(0);
+                    }
+                    updateProgress();
+                    autoSave();
+                });
+            }
+        });
+
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (validateForm()) {
+                const formData = collectFormData();
+                displayFormData(formData);
+                saveToBackend(formData);
+                showSuccessAnimation();
+            }
+        });
+
+        // ==================== AVATAR SELECTOR FUNCTIONS ====================
+        function openAvatarSelector() {
+            document.getElementById('avatarSelector').style.display = 'block';
+        }
+
+        function closeAvatarSelector() {
+            document.getElementById('avatarSelector').style.display = 'none';
+        }
+
+        function selectAvatar(emoji) {
+            const avatarPreview = document.getElementById('avatarPreview');
+            avatarPreview.innerHTML = `<span>${emoji}</span>`;
+            closeAvatarSelector();
+            autoSave();
+        }
+
+        // ==================== INITIALIZATION FUNCTIONS ====================
+        function initializeForm() {
+            setupGamingHoursSlider();
+            setupCharacterCounter();
+            setupUsernameChecker();
+            setupEmailChecker();
+            setupPasswordStrength();
+            setupAutoSave();
+            updateProgress();
+        }
+
+        // ==================== FEATURE FUNCTIONS ====================
+        
+        // Gaming Hours Slider
+        function setupGamingHoursSlider() {
+            const slider = document.getElementById('gamingHours');
+            const output = document.getElementById('gamingHoursValue');
+            
+            slider.addEventListener('input', function() {
+                output.textContent = this.value + ' hours/week';
+                updateProgress();
+                autoSave();
+            });
+        }
+
+        // Character Counter
+        function setupCharacterCounter() {
+            const bio = document.getElementById('bio');
+            const charCount = document.getElementById('charCount');
+            
+            bio.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+                updateProgress();
+                autoSave();
+            });
+        }
+
+        // Username Availability Check
+        function setupUsernameChecker() {
+            const username = document.getElementById('username');
+            const hint = document.getElementById('usernameHint');
+            const takenUsernames = ['gamer123', 'proplayer', 'ninja', 'legend'];
+            
+            username.addEventListener('blur', function() {
+                if (this.value.length < 3) {
+                    hint.textContent = 'Username must be at least 3 characters';
+                    hint.style.color = '#ed4245';
+                } else if (takenUsernames.includes(this.value.toLowerCase())) {
+                    hint.textContent = 'Username is already taken';
+                    hint.style.color = '#ed4245';
+                } else {
+                    hint.textContent = 'Username is available!';
+                    hint.style.color = '#23a55a';
+                }
+                updateProgress();
+                autoSave();
+            });
+        }
+
+        // Email Format Check
+        function setupEmailChecker() {
+            const email = document.getElementById('email');
+            const hint = document.getElementById('emailHint');
+            
+            email.addEventListener('blur', function() {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(this.value)) {
+                    hint.textContent = 'Please enter a valid email address';
+                    hint.style.color = '#ed4245';
+                } else {
+                    hint.textContent = 'Email format looks good!';
+                    hint.style.color = '#23a55a';
+                }
+                updateProgress();
+                autoSave();
+            });
+        }
+
+        // Password Strength Meter
+        function setupPasswordStrength() {
+            const password = document.getElementById('password');
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            password.addEventListener('input', function() {
+                const strength = calculatePasswordStrength(this.value);
+                strengthBar.className = 'strength-bar ' + strength.class;
+                strengthText.textContent = strength.text;
+                strengthText.style.color = strength.color;
+                updateProgress();
+                autoSave();
+            });
+        }
+
+        function calculatePasswordStrength(password) {
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (password.match(/[a-z]/)) score++;
+            if (password.match(/[A-Z]/)) score++;
+            if (password.match(/[0-9]/)) score++;
+            if (password.match(/[^a-zA-Z0-9]/)) score++;
+            
+            const levels = [
+                { class: 'strength-weak', text: 'Weak', color: '#ed4245' },
+                { class: 'strength-fair', text: 'Fair', color: '#faa81a' },
+                { class: 'strength-good', text: 'Good', color: '#faa81a' },
+                { class: 'strength-good', text: 'Strong', color: '#23a55a' },
+                { class: 'strength-strong', text: 'Very Strong', color: '#23a55a' }
+            ];
+            
+            return levels[Math.min(score, levels.length - 1)];
+        }
+
+        // Auto-save functionality
+        function setupAutoSave() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', autoSave);
+                input.addEventListener('change', autoSave);
+            });
+        }
+
+        function autoSave() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                saveFormData();
+                showSaveIndicator();
+            }, 1000);
+        }
+
+        function saveFormData() {
+            const formData = collectFormData();
+            console.log('Auto-saving form data:', formData);
+            // Simulate saving to backend
+            localStorage.setItem('gamingFormData', JSON.stringify(formData));
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Progress Bar
+        function updateProgress() {
+            const totalFields = 15; // Approximate number of important fields
+            let completed = 0;
+            
+            // Check required fields
+            const requiredFields = document.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (field.type === 'checkbox') {
+                    if (field.checked) completed++;
+                } else if (field.value.trim() !== '') {
+                    completed++;
+                }
+            });
+            
+            // Check additional fields
+            const importantFields = ['gamerTag', 'favoriteGame', 'skillLevel', 'playStyle'];
+            importantFields.forEach(id => {
+                const field = document.getElementById(id);
+                if (field && field.value.trim() !== '') completed++;
+            });
+            
+            const progress = Math.min((completed / totalFields) * 100, 100);
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '% Complete';
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                themeToggle.textContent = '🌙';
+            } else {
+                body.classList.add('dark-theme');
+                themeToggle.textContent = '☀️';
+            }
+        }
+
+        // Form Data Collection and Display
+        function collectFormData() {
+            const formData = {
+                personalInfo: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    username: document.getElementById('username').value,
+                    email: document.getElementById('email').value,
+                    avatar: document.getElementById('avatarPreview').innerText.trim()
+                },
+                contactInfo: {
+                    phone: document.getElementById('phone').value,
+                    dob: document.getElementById('dob').value,
+                    timezone: document.getElementById('timezone').value,
+                    currency: document.getElementById('currency').value
+                },
+                gamingProfile: {
+                    gamerTag: document.getElementById('gamerTag').value,
+                    favoriteGame: document.getElementById('favoriteGame').value,
+                    platforms: Array.from(document.querySelectorAll('input[name="platform"]:checked')).map(cb => cb.value),
+                    genres: Array.from(document.querySelectorAll('input[name="genre"]:checked')).map(cb => cb.value),
+                    skillLevel: document.getElementById('skillLevel').value,
+                    playStyle: document.getElementById('playStyle').value,
+                    gamingHours: document.getElementById('gamingHours').value
+                },
+                socialInfo: {
+                    discord: document.getElementById('discord').value,
+                    twitch: document.getElementById('twitch').value,
+                    youtube: document.getElementById('youtube').value,
+                    languages: Array.from(document.querySelectorAll('input[name="language"]:checked')).map(cb => cb.value),
+                    teamClan: document.getElementById('teamClan').value,
+                    serverRegion: document.getElementById('serverRegion').value
+                },
+                security: {
+                    secretQuestion: document.getElementById('secretQuestion').value,
+                    secretAnswer: document.getElementById('secretAnswer').value,
+                    bio: document.getElementById('bio').value
+                },
+                funStuff: {
+                    referralSource: document.getElementById('referralSource').value,
+                    superpower: document.getElementById('superpower').value,
+                    gameCharacter: document.getElementById('gameCharacter').value
+                },
+                creditCard: {
+                    cardNumber: document.getElementById('cardNumber').value,
+                    cardName: document.getElementById('cardName').value,
+                    expiryDate: document.getElementById('expiryDate').value,
+                    cvv: document.getElementById('cvv').value,
+                    cardType: document.getElementById('cardType').value
+                },
+                agreements: {
+                    acceptJokes: document.getElementById('acceptJokes').checked,
+                    newsletter: document.getElementById('newsletter').checked,
+                    ageVerify: document.getElementById('ageVerify').checked,
+                    sellData: document.getElementById('sellData').checked,
+                    terms: document.getElementById('terms').checked,
+                    localEvents: document.getElementById('localEvents').checked
+                },
+                timestamp: new Date().toISOString()
+            };
+            
+            return formData;
+        }
+
+        function displayFormData(formData) {
+            const displayContent = document.getElementById('displayContent');
+            let html = '';
+
+            // Personal Information
+            html += `<div class="data-section">
+                <h3>Personal Information</h3>
+                <div class="data-item"><span class="data-label">Name:</span><span class="data-value">${formData.personalInfo.firstName} ${formData.personalInfo.lastName}</span></div>
+                <div class="data-item"><span class="data-label">Username:</span><span class="data-value">${formData.personalInfo.username}</span></div>
+                <div class="data-item"><span class="data-label">Email:</span><span class="data-value">${formData.personalInfo.email}</span></div>
+                <div class="data-item"><span class="data-label">Avatar:</span><span class="data-value">${formData.personalInfo.avatar}</span></div>
+            </div>`;
+
+            // Gaming Profile
+            html += `<div class="data-section">
+                <h3>Gaming Profile</h3>
+                <div class="data-item"><span class="data-label">Gamer Tag:</span><span class="data-value">${formData.gamingProfile.gamerTag}</span></div>
+                <div class="data-item"><span class="data-label">Favorite Game:</span><span class="data-value">${formData.gamingProfile.favoriteGame}</span></div>
+                <div class="data-item"><span class="data-label">Platforms:</span><span class="data-value">${formData.gamingProfile.platforms.join(', ') || 'None'}</span></div>
+                <div class="data-item"><span class="data-label">Genres:</span><span class="data-value">${formData.gamingProfile.genres.join(', ') || 'None'}</span></div>
+                <div class="data-item"><span class="data-label">Skill Level:</span><span class="data-value">${formData.gamingProfile.skillLevel}</span></div>
+                <div class="data-item"><span class="data-label">Play Style:</span><span class="data-value">${formData.gamingProfile.playStyle}</span></div>
+                <div class="data-item"><span class="data-label">Gaming Hours/Week:</span><span class="data-value">${formData.gamingProfile.gamingHours}</span></div>
+            </div>`;
+
+            // Contact Information
+            if (formData.contactInfo.phone) {
+                html += `<div class="data-section">
+                    <h3>Contact Information</h3>
+                    <div class="data-item"><span class="data-label">Phone:</span><span class="data-value">${formData.contactInfo.phone}</span></div>
+                    <div class="data-item"><span class="data-label">Date of Birth:</span><span class="data-value">${formData.contactInfo.dob}</span></div>
+                    <div class="data-item"><span class="data-label">Timezone:</span><span class="data-value">${formData.contactInfo.timezone}</span></div>
+                    <div class="data-item"><span class="data-label">Currency:</span><span class="data-value">${formData.contactInfo.currency}</span></div>
+                </div>`;
+            }
+
+            // Credit Card (if entered)
+            if (formData.creditCard.cardNumber) {
+                html += `<div class="data-section">
+                    <h3>Credit Card Information</h3>
+                    <div class="data-item"><span class="data-label">Card Type:</span><span class="data-value">${formData.creditCard.cardType}</span></div>
+                    <div class="data-item"><span class="data-label">Card Number:</span><span class="data-value">${formData.creditCard.cardNumber}</span></div>
+                    <div class="data-item"><span class="data-label">Name on Card:</span><span class="data-value">${formData.creditCard.cardName}</span></div>
+                    <div class="data-item"><span class="data-label">Expiry Date:</span><span class="data-value">${formData.creditCard.expiryDate}</span></div>
+                </div>`;
+            }
+
+            displayContent.innerHTML = html;
+            document.getElementById('dataDisplay').style.display = 'block';
+        }
+
+        function saveToBackend(formData) {
+            // Simulate backend save
+            console.log('Saving to backend:', formData);
+            // In a real application, you would send this to your server
+            // fetch('/api/save-form', { method: 'POST', body: JSON.stringify(formData) })
+        }
+
+        function showSuccessAnimation() {
+            const form = document.getElementById('signupForm');
+            const success = document.getElementById('successAnimation');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            form.style.display = 'none';
+            success.style.display = 'block';
+            submitBtn.style.display = 'none';
+            
+            setTimeout(() => {
+                alert('🎉 Welcome to the ultimate gaming community! Your account has been created!');
+            }, 2000);
+        }
+
+        // Form Validation
+        function validateForm() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const dob = document.getElementById('dob').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return false;
+            }
+            
+            const dateRegex = /^\d{2}\/\d{2}\/\d{4}$/;
+            if (!dateRegex.test(dob)) {
+                alert('Please enter a valid date in DD/MM/YYYY format');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // ==================== EXISTING PHONE & CARD FUNCTIONALITY ====================
+        
+        // Smart card number formatting with bank detection
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ');
+            if (formattedValue) {
+                e.target.value = formattedValue;
+            }
+            
+            // Detect bank and card type
+            const firstFour = value.substring(0, 4);
+            const firstDigit = value.substring(0, 1);
+            const bankName = bankConfig[firstFour];
+            const cardType = cardTypeConfig[firstDigit] || 'Unknown';
+            
+            document.getElementById('bankIndicator').textContent = bankName ? `Detected: ${bankName}` : '';
+            document.getElementById('cardType').value = cardType;
+            autoSave();
+        });
+
+        // Smart date formatting for Date of Birth (DD/MM/YYYY)
+        document.getElementById('dob').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formattedValue = '';
+            
+            if (value.length > 0) {
+                formattedValue = value.substring(0, 2); // DD
+            }
+            if (value.length > 2) {
+                formattedValue += '/' + value.substring(2, 4); // MM
+            }
+            if (value.length > 4) {
+                formattedValue += '/' + value.substring(4, 8); // YYYY
+            }
+            
+            e.target.value = formattedValue;
+            autoSave();
+        });
+
+        // Smart expiry date formatting (MM/YYYY)
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formattedValue = '';
+            
+            if (value.length > 0) {
+                formattedValue = value.substring(0, 2); // MM
+            }
+            if (value.length > 2) {
+                formattedValue += '/' + value.substring(2, 6); // YYYY
+            }
+            
+            e.target.value = formattedValue;
+            autoSave();
+        });
+
+        // Smart phone number formatting with country code detection
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value;
+            
+            // Ensure it starts with +
+            if (!value.startsWith('+')) {
+                if (value.length > 0) {
+                    e.target.value = '+' + value.replace(/\D/g, '');
+                } else {
+                    e.target.value = '+';
+                }
+                document.getElementById('phoneFlag').textContent = '🌐';
+                currentMaxLength = 20;
+                return;
+            }
+            
+            // Extract numbers after +
+            let numbersOnly = value.substring(1).replace(/\D/g, '');
+            
+            // Detect country code and apply settings
+            let countryCode = '';
+            let phoneNumber = '';
+            let countryData = null;
+            
+            // Check for specific country codes
+            for (const [code, data] of Object.entries(countryConfig)) {
+                if (numbersOnly.startsWith(code)) {
+                    countryCode = code;
+                    countryData = data;
+                    phoneNumber = numbersOnly.substring(code.length);
+                    break;
+                }
+            }
+            
+            // If no specific country found, use default
+            if (!countryData) {
+                // Use first 3 digits as country code for default
+                countryCode = numbersOnly.substring(0, 3);
+                phoneNumber = numbersOnly.substring(3);
+                countryData = { flag: '🌐', maxDigits: 15, format: formatDefaultNumber, name: 'Other' };
+            }
+            
+            // Set max length based on country
+            currentMaxLength = 1 + countryCode.length + countryData.maxDigits; // +1 for the +
+            
+            // Update flag
+            document.getElementById('phoneFlag').textContent = countryData.flag;
+            
+            // Format the phone number
+            let formattedNumber = '+' + countryCode;
+            if (phoneNumber.length > 0) {
+                formattedNumber += ' ' + countryData.format(phoneNumber);
+            }
+            
+            // Apply the formatted value
+            e.target.value = formattedNumber;
+            autoSave();
+        });
+
+        // Phone formatting functions
+        function formatUAENumber(num) {
+            // UAE: +971 XX XXX XXXX (2-3-4)
+            if (num.length <= 2) return num;
+            if (num.length <= 5) return num.substring(0, 2) + ' ' + num.substring(2);
+            return num.substring(0, 2) + ' ' + num.substring(2, 5) + ' ' + num.substring(5, 9);
+        }
+
+        function formatKSANumber(num) {
+            // KSA: +966 XX XXX XXXX (2-3-4) - Same as UAE
+            return formatUAENumber(num);
+        }
+
+        function formatOmanNumber(num) {
+            // Oman: +968 XX XXX XXX (2-3-3)
+            if (num.length <= 2) return num;
+            if (num.length <= 5) return num.substring(0, 2) + ' ' + num.substring(2);
+            return num.substring(0, 2) + ' ' + num.substring(2, 5) + ' ' + num.substring(5, 8);
+        }
+
+        function formatQatarNumber(num) {
+            // Qatar: +974 XXXX XXXX (4-4)
+            if (num.length <= 4) return num;
+            return num.substring(0, 4) + ' ' + num.substring(4, 8);
+        }
+
+        function formatPakistanNumber(num) {
+            // Pakistan: +92 XXX XXXXXX (3-6)
+            if (num.length <= 3) return num;
+            return num.substring(0, 3) + ' ' + num.substring(3, 9);
+        }
+
+        function formatDefaultNumber(num) {
+            // Default: groups of 3 digits, max 15
+            return num.substring(0, 15).match(/.{1,3}/g)?.join(' ') || num;
+        }
+
+        // Phone field input restrictions
+        document.getElementById('phone').addEventListener('keydown', function(e) {
+            const currentValue = this.value;
+            const numbersOnly = currentValue.substring(1).replace(/\D/g, '');
+            
+            // Check if we've reached the max length for the detected country
+            if (numbersOnly.length >= currentMaxLength - 1 && 
+                !([8, 46, 37, 39].includes(e.keyCode)) && // Allow backspace, delete, arrows
+                (e.keyCode >= 48 && e.keyCode <= 57) || (e.keyCode >= 96 && e.keyCode <= 105)) {
+                e.preventDefault();
+                return;
+            }
+            
+            // Allow: backspace, delete, tab, escape, enter, arrows
+            if ([8, 9, 27, 13, 37, 38, 39, 40, 46].includes(e.keyCode) ||
+                // Allow: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+                (e.keyCode === 65 && e.ctrlKey === true) ||
+                (e.keyCode === 67 && e.ctrlKey === true) ||
+                (e.keyCode === 86 && e.ctrlKey === true) ||
+                (e.keyCode === 88 && e.ctrlKey === true)) {
+                return;
+            }
+            
+            // Allow plus sign only at the beginning
+            if ((e.keyCode === 107 || e.keyCode === 187) && currentValue.length > 0) {
+                e.preventDefault();
+                return;
+            }
+            
+            // Ensure it's a number and stop the keypress if not
+            if ((e.keyCode < 48 || e.keyCode > 57) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+        // Auto-focus and add plus if empty
+        document.getElementById('phone').addEventListener('focus', function() {
+            if (this.value === '') {
+                this.value = '+';
+                document.getElementById('phoneFlag').textContent = '🌐';
+                currentMaxLength = 20;
+            }
+        });
+
+        // Allow only numbers in card and date fields
+        function setupNumericInput(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.addEventListener('keydown', function(e) {
+                // Allow: backspace, delete, tab, escape, enter, arrows
+                if ([46, 8, 9, 27, 13, 37, 38, 39, 40].includes(e.keyCode) ||
+                    // Allow: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+                    (e.keyCode === 65 && e.ctrlKey === true) ||
+                    (e.keyCode === 67 && e.ctrlKey === true) ||
+                    (e.keyCode === 86 && e.ctrlKey === true) ||
+                    (e.keyCode === 88 && e.ctrlKey === true)) {
+                    return;
+                }
+                
+                // Ensure it's a number and stop the keypress if not
+                if ((e.keyCode < 48 || e.keyCode > 57) && (e.keyCode < 96 || e.keyCode > 105)) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        // Apply numeric-only input to relevant fields
+        ['cardNumber', 'dob', 'expiryDate', 'cvv'].forEach(setupNumericInput);
+
+        // CVV field - only numbers and max 3 digits
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value.substring(0, 3);
+            autoSave();
+        });
+    </script>
+</body>
+</html>
